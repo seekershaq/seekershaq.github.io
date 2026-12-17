@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour-coded Tajweed Quran | Seekers of Haq</title>
+<meta name="claude:search" content="Read the whole Quran, all 114 surahs, with colour-coded tajweed rules and an Urdu translation. Choose a surah from a list; each ayah shows in large Arabic script with its rules marked in colour, and a legend explains each colour in English and Urdu. Tapping any ayah opens it on its own page, with a link to copy and share. Deep green and gold, like a mushaf. Also called a rangeen Quran or tajweed mushaf.">
+<meta name="description" content="Read all 114 surahs of the Quran with colour-coded tajweed and Urdu translation (Fateh Muhammad Jalandhari). Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Seekers of Haq">
+<meta property="og:title" content="Colour-coded Tajweed Quran with Urdu translation">
+<meta property="og:description" content="All 114 surahs with tajweed colours and Urdu translation. Free, no sign-up.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f3d33">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Cormorant+Garamond:wght@500;600&family=Gulzar&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+.qbar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:22px}
+.qbar select{font:16px Inter,system-ui,sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--goldOnGreen);background:var(--green2);color:var(--onGreen);max-width:100%}
+.qbar label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:16px}
+.qbar input{width:20px;height:20px;accent-color:#e2c26c}
+.qnav{display:flex;gap:10px}
+.qnav button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--goldOnGreen);background:none;color:var(--onGreen);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.qnav button:disabled{opacity:.35;cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 8px}
+.legend li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:4px 14px 4px 6px;font-size:14px;background:var(--bg)}
+.legend i{width:16px;height:16px;border-radius:50%;flex:none}
+.legend .u{font-family:Gulzar,"Noto Nastaliq Urdu",serif;font-size:15px;line-height:1.9;color:var(--muted)}
+.shead{text-align:center;margin:8px 0 24px}
+.shead .an{font-family:"Amiri Quran",Amiri,serif;font-size:clamp(32px,5vw,46px);line-height:1.6;color:var(--urInk)}
+.shead p{color:var(--muted);margin:0}
+.bism{text-align:center;font-family:"Amiri Quran",Amiri,serif;font-size:clamp(26px,4vw,36px);line-height:2;margin:0 0 18px}
+.ay{border-top:1px solid var(--line);padding:22px 0}
+.ay .ar{font-family:"Amiri Quran",Amiri,serif;font-size:clamp(26px,4.2vw,38px);line-height:2.35;text-align:right;margin:0}
+.ay .n{display:inline-grid;place-items:center;width:42px;height:42px;margin:0 10px;border:1.5px solid var(--gold);border-radius:50%;font:700 18px/1 Amiri,"Noto Naskh Arabic",serif;color:var(--gold);vertical-align:middle}
+.ay .tr{font-family:Gulzar,"Noto Nastaliq Urdu",serif;font-size:clamp(18px,2.2vw,21px);line-height:2.2;color:var(--ink);margin:8px 0 0;text-align:right}
+.ay .ln{font-size:14px;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.ay{cursor:pointer;border-radius:10px;transition:background .15s}
+.ay:hover{background:var(--soft)}
+.ay.hl{background:var(--soft);box-shadow:inset 4px 0 0 var(--gold)}
+.one{max-width:900px;margin:0 auto;text-align:center}
+.one .ar{font-family:"Amiri Quran",Amiri,serif;font-size:clamp(30px,5.6vw,52px);line-height:2.3;margin:10px 0 18px}
+.one .tr{font-family:Gulzar,"Noto Nastaliq Urdu",serif;font-size:clamp(21px,2.8vw,27px);line-height:2.2;margin:0 0 24px}
+.one .ref{color:var(--muted);margin:0 0 6px}
+.one .ref b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:24px;color:var(--gold)}
+.one .tools{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.one .tools .btn,.one .tools button{border-color:var(--gold);color:var(--gold);background:none;font-family:Inter,system-ui,sans-serif;cursor:pointer}
+.one .tools button.ok{background:var(--gold);color:var(--bg)}
+.notr .tr{display:none}
+.qmsg{text-align:center;color:var(--muted);padding:40px 0}
+.reader{max-width:900px;margin:0 auto}
+.endnav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.endnav .btn{border-color:var(--gold);color:var(--gold)}
+/* tajweed colours, lighter at night so they read on dark green-black */
+.t-h,.t-s,.t-l{color:light-dark(#9a9a9a,#8a948f)}
+.t-n{color:light-dark(#537fff,#8fa9ff)}.t-p{color:light-dark(#4050ff,#7f8bff)}
+.t-m{color:light-dark(#000ebc,#6f7cff)}.t-o{color:light-dark(#2144c1,#7d96ff)}
+.t-q{color:light-dark(#dd0008,#ff6b70)}.t-c{color:light-dark(#d500b7,#ff6be6)}
+.t-f{color:light-dark(#9400a8,#d47bff)}.t-w{color:light-dark(#58b800,#8fe04a)}
+.t-i{color:light-dark(#0f9fd8,#5fd0ff)}.t-a{color:light-dark(#169777,#4fd1ad)}
+.t-u{color:light-dark(#169200,#5fd24a)}.t-d,.t-b{color:light-dark(#9a9a9a,#8a948f)}
+.t-g{color:light-dark(#ff7e1e,#ffa45e)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="index.html"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></svg><span>Seekers of Haq</span></a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="quran.html" aria-current="page">Read the Quran</a><a href="why-the-quran.html">Why the Quran?</a><a href="reflections.html">Reflections</a><a href="resources.html">Resources</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.youtube.com/@humbleseekersofhaq">YouTube</a></nav>
+</div></header>
+
+<main id="main">
+<section class="phead"><div class="wrap">
+<h1>Read the Quran with colour-coded tajweed</h1>
+<p>All 114 surahs, each rule of recitation marked in its own colour, with the Urdu translation beneath every ayah.</p>
+<div class="qbar">
+<select id="sel" aria-label="Choose a surah"><option>Loading surahs…</option></select>
+<label><input type="checkbox" id="urc" checked> Urdu translation</label>
+<div class="qnav"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div>
+</div>
+</div></section>
+
+<section class="band soft" style="padding-block:28px"><div class="wrap">
+<ul class="legend" id="leg"></ul>
+</div></section>
+
+<section class="band" style="padding-top:36px"><div class="wrap reader" id="out">
+<p class="qmsg">Loading…</p>
+</div></section>
+
+<section class="band soft" style="padding-block:36px"><div class="wrap">
+<p class="note" style="border:0;margin:0;padding:0">Arabic text and tajweed marking from <a href="https://alquran.cloud">AlQuran.cloud</a>, based on the <a href="https://tanzil.net">Tanzil</a> text. Urdu translation by Maulana Fateh Muhammad Jalandhari, via Tanzil. Colours are a reading aid: please learn tajweed from a qualified teacher, and listen to each surah on <a href="https://quran.com">Quran.com</a>.</p>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+<div class="cols">
+<div><h2>Seekers of Haq</h2><p>Searching for the truth through the Quran.</p></div>
+<div><h2>Read</h2><a href="quran.html">Read the Quran (tajweed)</a><br><a href="why-the-quran.html">Why the Quran?</a><br><a href="reflections.html">Reflections</a><br><a href="resources.html">Resources</a><br><a href="https://www.youtube.com/@humbleseekersofhaq">YouTube: Humble Seekers of Haq</a></div>
+<div><h2>Us</h2><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="ad-policy.html">Advertising policy</a><br><span>seekersofhaq@gmail.com</span></div>
+</div>
+<small>No fees. No donations. No ad networks. Just an invitation.</small>
+</div></footer>
+
+<script>
+{
+const rules=[['q','Qalqalah','قلقلہ','#dd0008'],['g','Ghunnah','غُنّہ','#ff7e1e'],['f','Ikhfa','اخفاء','#9400a8'],['c','Ikhfa shafawi','اخفائے شفوی','#d500b7'],['i','Iqlab','اقلاب','#0f9fd8'],['a','Idgham with ghunnah','ادغام با غُنّہ','#169777'],['u','Idgham without ghunnah','ادغام بلا غُنّہ','#169200'],['w','Idgham shafawi','ادغامِ شفوی','#58b800'],['n','Madd tabee (2)','مدِّ طبعی','#537fff'],['p','Madd jaiz (2, 4, 6)','مدِّ جائز','#4050ff'],['o','Madd wajib (4, 5)','مدِّ واجب','#2144c1'],['m','Madd lazim (6)','مدِّ لازم','#000ebc'],['s','Silent letter','نہ پڑھا جانے والا حرف','#9a9a9a']];
+const $=id=>document.getElementById(id);
+const sel=$('sel'),out=$('out'),urc=$('urc'),prev=$('prev'),next=$('next');
+$('leg').innerHTML=rules.map(r=>`<li><i class="t-${r[0]}" style="background:currentColor"></i>${r[1]} <span class="u">${r[2]}</span></li>`).join('');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tj=t=>esc(t).replace(/\[([a-z])(?::\d+)?\[([^\]]*)\]/g,'<span class="t-$1">$2</span>');
+const arn=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+let list=[],cur=0,tok=0;
+const cache={};
+// each surah file is fetched once, then kept in memory; the next surah is fetched quietly ahead of time
+const get=n=>cache[n]||(cache[n]=fetch(`quran/${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[n];throw e}));
+const ahead=n=>{if(n<=114)(window.requestIdleCallback||setTimeout)(()=>get(n).catch(()=>{}))};
+const fail=my=>{if(my===tok)out.innerHTML='<p class="qmsg">This surah could not load. Please check your connection and try again.</p>'};
+function setSurah(n){cur=n;sel.value=n;prev.disabled=n===1;next.disabled=n===114}
+function show(n,hl){
+  n=Math.min(114,Math.max(1,n|0));setSurah(n);
+  const s=list[n-1],my=++tok;
+  if(!cache[n])out.innerHTML='<p class="qmsg">Loading…</p>';
+  get(n).then(j=>{
+    if(my!==tok)return;
+    let h=`<div class="shead"><div class="an" lang="ar" dir="rtl">${esc(s[1])}</div><p>${n}. ${esc(s[2])} · ${s[3]==='k'?'Makki':'Madani'} · ${s[4]} ayahs · tap any ayah to open it on its own</p></div>`;
+    if(n!==1&&n!==9)h+='<p class="bism" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>';
+    h+=j.a.map((a,i)=>`<div class="ay" id="a${i+1}" data-k="${i+1}" tabindex="0" role="link" aria-label="Open ayah ${i+1}"><p class="ar" lang="ar" dir="rtl">${tj(a[0])}<span class="n">${arn(i+1)}</span></p><p class="tr" lang="ur" dir="rtl">${esc(a[1])}</p><div class="ln"><a href="#ayah-${n}-${i+1}">Open this ayah</a><a href="https://quran.com/${n}/${i+1}">Listen on Quran.com</a></div></div>`).join('');
+    h+=`<div class="endnav">${n>1?`<a class="btn" href="#surah-${n-1}">← ${esc(list[n-2][2])}</a>`:''}${n<114?`<a class="btn" href="#surah-${n+1}">${esc(list[n][2])} →</a>`:''}</div>`;
+    out.innerHTML=h;
+    if(hl){const el=$('a'+hl);if(el){el.classList.add('hl');el.scrollIntoView({block:'center'})}}
+    ahead(n+1);
+  }).catch(()=>fail(my));
+}
+function one(n,k){
+  n=Math.min(114,Math.max(1,n|0));setSurah(n);
+  const s=list[n-1],my=++tok;
+  if(!cache[n])out.innerHTML='<p class="qmsg">Loading…</p>';
+  get(n).then(j=>{
+    if(my!==tok)return;
+    k=Math.min(j.a.length,Math.max(1,k|0));
+    const a=j.a[k-1],pv=k>1?`#ayah-${n}-${k-1}`:n>1?`#ayah-${n-1}-${list[n-2][4]}`:'',nx=k<j.a.length?`#ayah-${n}-${k+1}`:n<114?`#ayah-${n+1}-1`:'';
+    out.innerHTML=`<div class="one"><p class="ref"><b>${esc(s[2])} ${n}:${k}</b></p><p class="ref" lang="ar" dir="rtl">${esc(s[1])}</p>
+<p class="ar" lang="ar" dir="rtl">${tj(a[0])}<span class="n">${arn(k)}</span></p>
+<p class="tr" lang="ur" dir="rtl">${esc(a[1])}</p>
+<div class="tools">${pv?`<a class="btn" href="${pv}">← Previous ayah</a>`:''}<a class="btn" href="#surah-${n}-${k}">Back to the surah</a><button class="btn" type="button" id="cp">Copy link to this ayah</button><a class="btn" href="https://quran.com/${n}/${k}">Listen on Quran.com</a>${nx?`<a class="btn" href="${nx}">Next ayah →</a>`:''}</div></div>`;
+    $('cp').addEventListener('click',e=>{const b=e.currentTarget,u=location.href;
+      Promise.resolve().then(()=>navigator.clipboard.writeText(u)).then(()=>{b.textContent='Link copied';b.classList.add('ok')}).catch(()=>{b.textContent=u})});
+    ahead(n+1);
+  }).catch(()=>fail(my));
+}
+function route(){
+  const h=location.hash;let m;
+  if(m=h.match(/^#ayah-(\d+)-(\d+)$/))one(+m[1],+m[2]);
+  else if(m=h.match(/^#surah-(\d+)-(\d+)$/))show(+m[1],+m[2]);
+  else if(m=h.match(/^#surah-(\d+)$/))show(+m[1]);
+  else show(1);
+}
+function go(n){if(location.hash!=='#surah-'+n)location.hash='surah-'+n;else show(n)}
+sel.addEventListener('change',()=>go(+sel.value));
+prev.addEventListener('click',()=>go(cur-1));
+next.addEventListener('click',()=>go(cur+1));
+out.addEventListener('click',e=>{if(e.target.closest('a'))return;const d=e.target.closest('.ay');if(d)location.hash=`ayah-${cur}-${d.dataset.k}`});
+out.addEventListener('keydown',e=>{const d=e.target.closest('.ay');if(d&&e.target===d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash=`ayah-${cur}-${d.dataset.k}`}});
+urc.addEventListener('change',()=>{out.classList.toggle('notr',!urc.checked);try{localStorage.setItem('sh-ur',urc.checked?'1':'0')}catch(e){}});
+try{if(localStorage.getItem('sh-ur')==='0'){urc.checked=false;out.classList.add('notr')}}catch(e){}
+window.addEventListener('hashchange',()=>{route();if(!/^#surah-\d+-\d+$/.test(location.hash))out.scrollIntoView({block:'start'})});
+fetch('quran/surahs.json').then(r=>r.json()).then(l=>{
+  list=l;
+  sel.innerHTML=l.map(s=>`<option value="${s[0]}">${s[0]}. ${esc(s[2])} · ${esc(s[1])}</option>`).join('');
+  route();
+}).catch(()=>{out.innerHTML='<p class="qmsg">The surah list could not load. Please check your connection and try again.</p>'});
+}
+</script>
+</body>
+</html>

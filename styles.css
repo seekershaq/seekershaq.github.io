@@ -1,0 +1,197 @@
+/* VOICE   tender, humble invitation; few hues, air, fine detail
+   IDEA    a mushaf: deep green cloth cover, gold eight-point star, quiet white pages
+   PICTURE a bookshelf at dusk where one Quran faces out and glows
+   COLOUR  green cover #0f3d33, white page, ink #17211e, gold #b08a2e accent
+   TYPE    Cormorant Garamond for titles, Inter for reading
+   LAYOUT  green band: title across the top, shelf scene full width beneath; white sections below; green footer */
+
+@import url("https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap");
+:root{color-scheme:light dark;
+--urInk:light-dark(#1F4D3A,#93d8c0);
+--starUrl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8912f' stroke-width='1.7'%3E%3Crect x='5' y='5' width='14' height='14'/%3E%3Crect x='5' y='5' width='14' height='14' transform='rotate(45 12 12)'/%3E%3Ccircle cx='12' cy='12' r='2.4' fill='%23b8912f'/%3E%3C/svg%3E");
+--bg:light-dark(#F7F4EC,#0d1513);
+--ink:light-dark(#1E2A24,#e7eee9);
+--muted:light-dark(#4A564F,#a8b8b1);
+--soft:light-dark(#FFFFFF,#14201c);
+--line:light-dark(#E2DCCB,#26332e);
+--gold:light-dark(#7A6528,#dcbc68);
+--green:light-dark(#1F4D3A,#0a2a23);
+--green2:light-dark(#2A5F49,#103a30);
+--onGreen:#f4f1e6;
+--goldOnGreen:#e2c26c}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(40px,6.6vw,68px)}
+h2{font-size:clamp(32px,4vw,44px)}
+h3{font-size:26px}
+p{margin:0 0 1em}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,80px)}
+.soft{background:var(--soft)}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:16px;background:#fff;color:#000;padding:8px 12px;z-index:9}
+
+/* header */
+.top{background:var(--green);color:var(--onGreen)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--onGreen);text-decoration:none;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px}
+.star{width:26px;height:26px;fill:none;stroke:var(--goldOnGreen);stroke-width:1.6}
+.top nav{display:flex;flex-wrap:wrap;gap:2px 6px}
+.top nav a{color:var(--onGreen);text-decoration:none;font-size:15px;padding:10px 10px;border-radius:6px;opacity:.88}
+.top nav a:hover{opacity:1;background:rgba(255,255,255,.08)}
+.top nav a[aria-current]{opacity:1;box-shadow:inset 0 -2px 0 var(--goldOnGreen);border-radius:0}
+
+/* hero */
+.hero{background:var(--green);color:var(--onGreen);padding-top:clamp(28px,5vw,64px)}
+.hero .lede{font-size:clamp(18px,2vw,21px);max-width:36em;opacity:.92}
+.hero h1{max-width:15em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--goldOnGreen)}
+.btn.main{background:var(--goldOnGreen);color:#1b2a22}
+.btn.ghost{color:var(--onGreen)}
+.btn:hover{filter:brightness(1.07)}
+.scene{display:block;width:100%;height:clamp(220px,30vw,340px);margin-top:clamp(20px,4vw,40px)}
+.glow{animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.6}}
+@media(prefers-reduced-motion:reduce){.glow{animation:none}}
+
+/* inner page header */
+.phead{background:var(--green);color:var(--onGreen);padding-block:clamp(36px,5vw,64px)}
+.phead p{font-size:19px;max-width:38em;opacity:.92;margin:0}
+.crumb{font-size:14px;margin-bottom:14px;opacity:.85}
+.crumb a{color:var(--goldOnGreen)}
+
+/* ayah box */
+.ayah{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,34px);margin:1.6em 0}
+.ayah p{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(20px,2.2vw,25px);line-height:1.45;margin:0 0 .6em}
+.ayah cite{font-style:normal;font-size:15px;color:var(--muted)}
+.ayah cite a{font-weight:600}
+.ayah.big{text-align:center;padding:clamp(28px,5vw,56px)}
+.ayah.big p{font-size:clamp(23px,3vw,32px);max-width:28em;margin-inline:auto}
+
+/* grids */
+.grid{display:grid;gap:clamp(18px,3vw,32px);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.two{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.step{border-top:1px solid var(--line);padding-top:16px}
+.step b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:40px;color:var(--gold);line-height:1;margin-bottom:8px}
+.card{display:block;border:1px solid var(--line);border-radius:14px;padding:24px;text-decoration:none;color:var(--ink);background:var(--bg);transition:border-color .2s}
+.card:hover{border-color:var(--gold)}
+.card h3{margin-bottom:.35em}
+.card p{color:var(--muted);margin:0 0 12px}
+.card span{color:var(--gold);font-weight:600;font-size:15px}
+.meta{font-size:14px;color:var(--muted)}
+.promise{background:var(--green);color:var(--onGreen)}
+.promise .ayah{background:var(--green2);border-color:rgba(255,255,255,.12)}
+.promise .ayah cite{color:#cfd9d3}
+.promise .ayah cite a,.promise a{color:var(--goldOnGreen)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0 0 18px;list-style:none}
+.pills li{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 16px;font-size:15px}
+
+/* reading */
+.prose{max-width:690px;margin:0 auto}
+.prose h2{margin-top:1.6em}
+.prose ol,.prose ul{padding-left:1.3em}
+.prose li{margin-bottom:.5em}
+.prose hr{border:0;border-top:1px solid var(--line);margin:2.4em 0}
+.note{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:2.4em}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.list li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.list .d{font-family:"Cormorant Garamond",Georgia,serif;color:var(--gold);font-size:19px}
+.list p{margin:0}
+
+/* footer */
+.foot{background:var(--green);color:var(--onGreen);padding-block:40px 28px;font-size:15px}
+.foot .cols{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.foot a{color:var(--onGreen);text-decoration:none;opacity:.88;display:inline-block;padding:4px 0}
+.foot a:hover{opacity:1;text-decoration:underline}
+.foot h2{font-size:20px;margin-bottom:8px;color:var(--goldOnGreen)}
+.foot small{display:block;margin-top:26px;opacity:.75;font-size:13px}
+
+/* language switch and Urdu */
+.langsw{margin-top:18px}
+.langsw .btn{min-height:44px;font-size:15px}
+.ur{font-family:"Gulzar","Noto Nastaliq Urdu",serif;font-size:20px;line-height:2.2}
+.ur h1,.ur h2,.ur h3{font-family:"Gulzar","Noto Nastaliq Urdu",serif;font-weight:400;letter-spacing:0;line-height:1.9}
+.ur h1{font-size:clamp(30px,5vw,46px)}
+.ur h2{font-size:clamp(23px,3vw,30px)}
+.ur .phead p{font-size:19px}
+.ur .ayah p{font-family:"Gulzar","Noto Nastaliq Urdu",serif;font-size:clamp(19px,2vw,22px);line-height:2.3}
+.ur .ayah cite,.ur .note,.ur .crumb{font-size:15px;line-height:2}
+.ur .prose ol{padding-left:0;padding-right:1.4em}
+.ur .langsw .btn{font-family:Inter,system-ui,sans-serif}
+
+/* Urdu reading pages: calligraphic, larger, with star ornaments */
+.ur .phead{text-align:center}
+.ur .phead p{margin-inline:auto;font-size:clamp(19px,2.4vw,23px)}
+.ur .phead .crumb{font-size:15px}
+.ur .phead h1{font-size:clamp(34px,6.4vw,60px);line-height:1.95;color:var(--goldOnGreen);margin:0}
+.ur .phead .btns{justify-content:center}
+.ur .prose{max-width:760px;font-size:clamp(20px,2.3vw,23px);line-height:2.35}
+.ur .prose>p{margin-bottom:1.1em}
+.ur .prose>p:first-child{font-size:1.22em;color:var(--urInk)}
+.ur .prose em{font-style:normal;color:var(--gold)}
+.ur .prose strong{font-weight:400;color:var(--urInk)}
+.ur .prose h2{font-size:clamp(27px,4vw,38px);line-height:2;color:var(--urInk);text-align:center;margin:1.5em 0 .5em;padding-top:44px;background:var(--starUrl) center top/34px 34px no-repeat}
+.ur .ayah{text-align:center;border:1px solid var(--gold);border-radius:18px;box-shadow:inset 0 0 0 5px var(--bg),inset 0 0 0 6px var(--line);padding:clamp(26px,4vw,42px) clamp(20px,4vw,44px);margin:1.8em 0}
+.ur .ayah p{font-size:clamp(21px,2.5vw,26px);line-height:2.3;color:var(--ink)}
+.ur .ayah p[lang=ar]{font-family:"Amiri Quran",Amiri,serif;font-size:clamp(27px,3.8vw,38px);line-height:2.2;color:var(--urInk)}
+.ur .prose hr{border:0;height:34px;margin:2.2em 0 1.4em;background:var(--starUrl) center/34px 34px no-repeat}
+.ur .prose hr+p{text-align:center;font-size:1.12em}
+.ur .prose ol{list-style:none;padding:0;counter-reset:u}
+.ur .prose li{counter-increment:u;position:relative;padding-inline-start:58px;margin-bottom:.9em}
+.ur .prose li:before{content:counter(u,persian);position:absolute;inset-inline-start:0;top:.35em;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:700 20px/1 Amiri,"Noto Naskh Arabic",serif}
+.ur .nextreq{justify-content:center;margin-top:34px}
+.ur .nextreq .btn{font-family:"Gulzar","Noto Nastaliq Urdu",serif;font-size:21px;font-weight:400;line-height:2;padding:4px 34px}
+.band .scard p.ul{font-size:21px;line-height:2.1}
+.band .scard p.ul a{color:var(--urInk);text-decoration:none}
+.band .scard p.ul a:hover{color:var(--gold)}
+
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.top nav a{padding:8px 8px;font-size:14px}.list li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* website name and link at the end of every article */
+.sitebox{margin-top:44px;padding:clamp(24px,4vw,36px) clamp(16px,4vw,36px);text-align:center;background:var(--green);color:var(--onGreen);border-radius:18px;border:1px solid var(--goldOnGreen)}
+.sitebox p{margin:0 0 .3em}
+.sitebox .sname{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;line-height:1.3;color:var(--goldOnGreen)}
+.sitebox .smore{margin-top:.8em;opacity:.88}
+.sitebox .slink{display:block;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.6;padding:10px 0;color:var(--goldOnGreen);overflow-wrap:anywhere}
+.sitebox .scopy{min-height:48px;margin-top:10px;padding:4px 28px;border:0;border-radius:999px;background:var(--goldOnGreen);color:#1b2a22;font:600 16px/1.6 Inter,system-ui,sans-serif;cursor:pointer}
+.sitebox .scopy:hover{filter:brightness(1.07)}
+.ur .sitebox .scopy{font:400 20px/2 "Gulzar","Noto Nastaliq Urdu",serif}
+.sitebox .syt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin:10px 6px 0;padding:4px 26px;border-radius:999px;background:#c4121f;color:#fff;text-decoration:none;font:600 16px/1.6 Inter,system-ui,sans-serif;vertical-align:top}
+.sitebox .syt:hover{filter:brightness(1.1)}
+.ur .sitebox .syt{font:400 20px/2 "Gulzar","Noto Nastaliq Urdu",serif}
+
+/* Seekers of Haq design: warm paper, deep green, quiet gold */
+.top{background:var(--bg);color:var(--green);border-bottom:1px solid var(--line)}
+.brand{color:light-dark(#1F4D3A,#e7eee9);font-size:26px;font-weight:600}
+.star{stroke:#A8843A}
+.top nav a{color:light-dark(#1F4D3A,#e7eee9);opacity:1}
+.top nav a:hover{background:light-dark(rgba(31,77,58,.07),rgba(255,255,255,.08))}
+.top nav a[aria-current]{box-shadow:inset 0 -2px 0 #A8843A}
+.btn{border-radius:6px}
+.eyebrow{margin:0 0 20px;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.intro{text-align:center;padding:clamp(64px,10vw,110px) 0 clamp(56px,8vw,96px)}
+.intro h1{max-width:860px;margin:0 auto;color:light-dark(#1F4D3A,#e7eee9)}
+.intro .urtag{margin:36px auto 0;max-width:760px;font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(20px,2.6vw,26px);line-height:2.1;color:var(--muted)}
+.intro .btns{justify-content:center;margin-top:44px}
+.btn.solid{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.line{color:light-dark(#1F4D3A,#e7eee9);border-color:light-dark(#1F4D3A,#e7eee9)}
+.hero{border-radius:0}
+.trust{background:var(--soft);border-block:1px solid var(--line)}
+.trust h2{text-align:center;color:light-dark(#1F4D3A,#e7eee9)}
+.trust .sub{max-width:620px;margin:0 auto 48px;text-align:center;color:var(--muted)}
+.tcard{padding:30px;border:1px solid var(--line);border-radius:10px;background:light-dark(#FBFAF6,#101a17)}
+.tcard svg{width:30px;height:30px;fill:none;stroke:#A8843A;stroke-width:1.6}
+.tcard h3{margin:16px 0 8px;font-family:Inter,system-ui,sans-serif;font-size:18px;font-weight:600;letter-spacing:0}
+.tcard p{margin:0;font-size:15px;line-height:1.7;color:var(--muted)}
+.card{border-radius:10px;background:light-dark(#FBFAF6,#101a17)}
+.ayah{border-radius:10px}
+.hero h2{max-width:15em}
