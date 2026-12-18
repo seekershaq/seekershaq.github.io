@@ -32,12 +32,30 @@
 .more[open] summary::after{content:"\2212"}
 .more summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </style>
+<style>
+.dict{display:grid;gap:clamp(18px,3vw,28px);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:10px}
+.dcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);background:light-dark(#FBFAF6,#101a17);transition:border-color .2s}
+.dcard:hover{border-color:var(--gold)}
+.dcard svg{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.dbody{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.dtag{align-self:flex-start;font-size:13px;font-weight:600;letter-spacing:.5px;padding:3px 12px;border-radius:999px}
+.dtag.s{background:light-dark(#e4efe9,#183a30);color:light-dark(#1F4D3A,#93d8c0)}
+.dtag.d{background:light-dark(#f3ead2,#3a3118);color:light-dark(#6b551c,#e2c26c)}
+.dbody h3{margin:0;font-size:24px}
+.dbody p{margin:0;color:var(--muted);font-size:15px}
+.dbody .u{font-family:"Gulzar","Noto Nastaliq Urdu",serif;font-size:17px;line-height:2.1;color:var(--ink)}
+.dq{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px;font-size:15px}
+.dq li{position:relative;padding-left:22px;line-height:1.5}
+.dq li:before{content:"";position:absolute;left:4px;top:.5em;width:8px;height:8px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+.dq .u2{font-family:"Gulzar","Noto Nastaliq Urdu",serif;font-size:16px;line-height:2;color:var(--muted);display:block}
+.dbody .go{margin-top:auto;padding-top:6px;color:var(--gold);font-weight:600;font-size:15px}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="index.html"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></svg><span>Seekers of Haq</span></a>
-<nav aria-label="Main"><a href="index.html">Home</a><a href="quran.html">Read the Quran</a><a href="why-the-quran.html">Why the Quran?</a><a href="reflections.html">Reflections</a><a href="resources.html" aria-current="page">Resources</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.youtube.com/@humbleseekersofhaq">YouTube</a></nav>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="quran.html">Read the Quran</a><a href="why-the-quran.html">Why the Quran?</a><a href="reflections.html">Reflections</a><a href="videos.html">Videos</a><a href="resources.html" aria-current="page">Resources</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.youtube.com/@humbleseekersofhaq">YouTube</a></nav>
 </div></header>
 
 <main id="main">
@@ -55,6 +73,35 @@
 <li><a href="https://tanzil.net"><b>Tanzil.net</b><small>Carefully checked Arabic text and translations</small></a></li>
 <li><a href="https://quranicaudio.com"><b>QuranicAudio.com</b><small>Full recitations by many reciters</small></a></li>
 </ul>
+</div>
+
+<div class="sec">
+<h2>Understand every word of the Quran</h2>
+<p>Free word-by-word dictionaries in English and Urdu. Pick a short one for daily reading, or a detailed one for deeper study.</p>
+<p class="u" lang="ur" dir="rtl" style="font-family:'Gulzar','Noto Nastaliq Urdu',serif;font-size:19px;line-height:2.1">قرآن کا ہر لفظ سمجھیں: روزانہ پڑھنے کے لیے مختصر، گہرائی کے لیے تفصیلی</p>
+<div class="dict">
+
+<a class="dcard" href="https://quran.com">
+<svg viewBox="0 0 320 180" role="img" aria-label="An open book with the meaning of one word shown above it"><rect width="320" height="180" fill="#1F4D3A"/><path d="M60 140 Q160 118 160 140 Q160 118 260 140 V60 Q160 40 160 62 Q160 40 60 60Z" fill="#F7F4EC"/><path d="M160 62V140" stroke="#cfc5b2" stroke-width="2"/><g stroke="#b9ad93" stroke-width="3" stroke-linecap="round"><path d="M80 78h62M80 92h50M80 106h62M80 120h40M178 78h62M190 92h50M178 106h62M200 120h40"/></g><rect x="176" y="86" width="44" height="12" rx="3" fill="#e2c26c"/><path d="M198 86 L198 70" stroke="#e2c26c" stroke-width="2"/><rect x="164" y="40" width="96" height="30" rx="6" fill="#e2c26c"/><text x="212" y="60" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#1b2a22">tap a word</text></svg>
+<div class="dbody"><span class="dtag s">Short · مختصر</span><h3>Quran.com</h3><p>Tap any Arabic word to see its meaning. Word-by-word in English and Urdu, with recitation. Best for daily reading.</p><p class="u" lang="ur" dir="rtl">کسی بھی لفظ پر ٹیپ کریں اور معنی دیکھیں۔ روزانہ پڑھنے کے لیے بہترین۔</p><ul class="dq"><li>🔊 Tap any word to hear it pronounced<span class="u2" lang="ur" dir="rtl">ہر لفظ پر ٹیپ کریں اور اس کا تلفظ سنیں</span></li><li>Word-by-word meaning in English and Urdu<span class="u2" lang="ur" dir="rtl">لفظ بہ لفظ معنی انگریزی اور اردو میں</span></li><li>100+ translations, tafsir and full recitations<span class="u2" lang="ur" dir="rtl">100 سے زیادہ ترجمے، تفسیر اور مکمل تلاوت</span></li><li>Free, no ads, no sign-up needed<span class="u2" lang="ur" dir="rtl">مفت، اشتہار نہیں، سائن اپ کی ضرورت نہیں</span></li><li>Works on phone and computer<span class="u2" lang="ur" dir="rtl">موبائل اور کمپیوٹر دونوں پر</span></li></ul><span class="go">Open Quran.com</span></div>
+</a>
+
+<div class="dcard">
+<svg viewBox="0 0 320 180" role="img" aria-label="A phone showing a page of the Quran with headphones beside it"><rect width="320" height="180" fill="#1F4D3A"/><rect x="118" y="22" width="84" height="146" rx="14" fill="#0b3129" stroke="#e2c26c" stroke-width="2.5"/><rect x="127" y="36" width="66" height="112" rx="4" fill="#F7F4EC"/><g stroke="#b9ad93" stroke-width="3" stroke-linecap="round"><path d="M135 52h50M135 64h40M135 76h50M135 88h34M135 100h50M135 112h44"/></g><rect x="135" y="124" width="50" height="14" rx="3" fill="#e2c26c"/><path d="M58 112 a26 26 0 0 1 52 0" fill="none" stroke="#e2c26c" stroke-width="4"/><rect x="52" y="108" width="12" height="22" rx="4" fill="#e2c26c"/><rect x="104" y="108" width="12" height="22" rx="4" fill="#e2c26c"/><g fill="none" stroke="#e2c26c" stroke-width="3" stroke-linecap="round"><path d="M222 84 q10 14 0 28M234 76 q18 22 0 44"/></g></svg>
+<div class="dbody"><span class="dtag s">Short · مختصر</span><h3>Al Quran (Tafsir &amp; by Word)</h3><p>A phone app by Greentech Apps Foundation for reading, listening and understanding the Quran word by word.</p><p class="u" lang="ur" dir="rtl">موبائل ایپ: پڑھیں، سنیں اور لفظ بہ لفظ سمجھیں۔</p><ul class="dq"><li>Word-by-word meaning in 15+ languages, including English and Urdu<span class="u2" lang="ur" dir="rtl">15 سے زیادہ زبانوں میں لفظ بہ لفظ معنی، اردو اور انگریزی سمیت</span></li><li>Translations and tafsir in 66 languages<span class="u2" lang="ur" dir="rtl">66 زبانوں میں ترجمہ اور تفسیر</span></li><li>Recitations by 80+ reciters, with repeat to help memorise<span class="u2" lang="ur" dir="rtl">80 سے زیادہ قاریوں کی تلاوت، حفظ کے لیے دہرانے کی سہولت</span></li><li>Colour-coded tajweed<span class="u2" lang="ur" dir="rtl">رنگوں والی تجوید</span></li><li>Free, no ads, used by over 13 million people<span class="u2" lang="ur" dir="rtl">مفت، اشتہار نہیں، ایک کروڑ 30 لاکھ سے زیادہ لوگ استعمال کرتے ہیں</span></li></ul><span class="go"><a href="https://play.google.com/store/apps/details?id=com.greentech.quran">Android</a> · <a href="https://apps.apple.com/app/id1437038111">iPhone</a></span></div>
+</div>
+
+<a class="dcard" href="https://corpus.quran.com">
+<svg viewBox="0 0 320 180" role="img" aria-label="One Arabic word split into its parts, with lines showing grammar"><rect width="320" height="180" fill="#0f3d33"/><g fill="none" stroke="#e2c26c" stroke-width="2.5"><rect x="48" y="40" width="64" height="40" rx="6"/><rect x="128" y="40" width="64" height="40" rx="6"/><rect x="208" y="40" width="64" height="40" rx="6"/><path d="M80 80 V110 H160 M160 80 V110 M240 80 V110 H160 M160 110 V128"/></g><rect x="112" y="128" width="96" height="30" rx="6" fill="#e2c26c"/><text x="160" y="148" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#1b2a22">root</text><g fill="#F7F4EC" font-family="Inter,sans-serif" font-size="13" text-anchor="middle"><text x="80" y="65">prefix</text><text x="160" y="65">stem</text><text x="240" y="65">suffix</text></g></svg>
+<div class="dbody"><span class="dtag d">Detailed · تفصیلی</span><h3>Quranic Arabic Corpus</h3><p>Every word broken into its root and grammar, with English meaning and every place the root appears. Made at the University of Leeds.</p><p class="u" lang="ur" dir="rtl">ہر لفظ کا مادہ، گرامر اور قرآن میں جہاں جہاں آیا ہے۔ گہرائی سے سیکھنے کے لیے۔</p><ul class="dq"><li>Each word split into prefix, stem and suffix<span class="u2" lang="ur" dir="rtl">ہر لفظ کے حصے: سابقہ، اصل اور لاحقہ</span></li><li>Root of every word, with its English meaning<span class="u2" lang="ur" dir="rtl">ہر لفظ کا مادہ اور انگریزی معنی</span></li><li>See every place a root appears in the Quran<span class="u2" lang="ur" dir="rtl">کوئی مادہ قرآن میں جہاں جہاں آیا، سب دیکھیں</span></li><li>Grammar (i'rab) of every word<span class="u2" lang="ur" dir="rtl">ہر لفظ کی گرامر (اعراب)</span></li><li>Free, made at the University of Leeds<span class="u2" lang="ur" dir="rtl">مفت، University of Leeds میں تیار ہوئی</span></li></ul><span class="go">Open Corpus</span></div>
+</a>
+
+<a class="dcard" href="https://www.rekhta.org/ebooks/detail/lughat-ul-quran-volume-001-abdurrasheed-nomani-ebooks">
+<svg viewBox="0 0 320 180" role="img" aria-label="A row of dictionary volumes on a shelf"><rect width="320" height="180" fill="#2A5F49"/><rect x="0" y="148" width="320" height="12" fill="#7a5533"/><rect x="0" y="160" width="320" height="20" fill="#5b3d22"/><g><rect x="64" y="44" width="30" height="104" rx="2" fill="#F7F4EC"/><rect x="98" y="38" width="30" height="110" rx="2" fill="#e2c26c"/><rect x="132" y="44" width="30" height="104" rx="2" fill="#F7F4EC"/><rect x="166" y="38" width="30" height="110" rx="2" fill="#e2c26c"/><rect x="200" y="44" width="30" height="104" rx="2" fill="#F7F4EC"/><rect x="234" y="38" width="30" height="110" rx="2" fill="#e2c26c"/></g><g fill="#1F4D3A" font-family="Inter,sans-serif" font-size="14" font-weight="700" text-anchor="middle"><text x="79" y="100">1</text><text x="113" y="100">2</text><text x="147" y="100">3</text><text x="181" y="100">4</text><text x="215" y="100">5</text><text x="249" y="100">6</text></g></svg>
+<div class="dbody"><span class="dtag d">Detailed · تفصیلی</span><h3>Lughat al-Quran</h3><p>A well-known Urdu dictionary of Quranic words by Maulana Abdul Rasheed Nomani, explaining each word's origin and meaning. Free to read on Rekhta.</p><p class="u" lang="ur" dir="rtl">لغات القرآن، مولانا عبدالرشید نعمانی۔ ہر لفظ کا ماخذ اور معنی اردو میں تفصیل سے۔</p><ul class="dq"><li>Written in Urdu, for Urdu readers<span class="u2" lang="ur" dir="rtl">اردو میں، اردو پڑھنے والوں کے لیے</span></li><li>Explains each word's origin and meaning in context<span class="u2" lang="ur" dir="rtl">ہر لفظ کا ماخذ اور سیاق کے مطابق معنی</span></li><li>Six volumes covering the Quran's vocabulary<span class="u2" lang="ur" dir="rtl">چھ جلدیں، قرآن کے الفاظ پر</span></li><li>Printed in many editions in Lahore and Karachi<span class="u2" lang="ur" dir="rtl">لاہور اور کراچی سے کئی ایڈیشن چھپ چکے</span></li><li>Free to read online on Rekhta<span class="u2" lang="ur" dir="rtl">Rekhta پر مفت آن لائن پڑھیں</span></li></ul><span class="go">Read on Rekhta</span></div>
+</a>
+
+</div>
 </div>
 
 <div class="sec">
