@@ -1,0 +1,18 @@
+name: Fix home page sentence
+on:
+  push:
+    paths: [.github/workflows/fix.yml]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sed -i 's/, and the whole Quran with Urdu translation\././' index.html
+          sed -i 's/دونوں زبانوں میں، اور پورا قرآن اردو ترجمے کے ساتھ۔/دونوں زبانوں میں۔/' index-ur.html
+          git config user.name seekershaq
+          git config user.email seekersofhuq@gmail.com
+          git commit -am "Home page: remove mention of full Quran"
+          git push
