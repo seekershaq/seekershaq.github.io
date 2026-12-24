@@ -195,3 +195,106 @@ p{margin:0 0 1em}
 .card{border-radius:10px;background:light-dark(#FBFAF6,#101a17)}
 .ayah{border-radius:10px}
 .hero h2{max-width:15em}
+
+
+/* December 2026 refresh: one dawn picture on the home page, quiet reading pages inside */
+:root{--deep:light-dark(#143d30,#0a231c);--title:light-dark(#1F4D3A,#e7eee9)}
+.bar{flex-wrap:nowrap;padding-block:12px}
+.brand{white-space:nowrap}
+.top nav{flex-wrap:nowrap;gap:0}
+.top nav a{white-space:nowrap;font-size:14.5px;padding:12px 10px}
+.menub{display:none;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--title);font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer}
+@media(max-width:1120px){
+.bar{flex-wrap:wrap}
+.menub{display:block}
+.top nav{display:none;flex-basis:100%;flex-wrap:wrap}
+.top nav.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));padding-bottom:8px}
+.top nav a{font-size:16px;padding:12px 10px}
+}
+
+/* home: dawn */
+.dawn{background:var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23c9a24a' stroke-opacity='.09'%3E%3Crect x='32' y='32' width='56' height='56'/%3E%3Crect x='32' y='32' width='56' height='56' transform='rotate(45 60 60)'/%3E%3Cpath d='M0 60h20M100 60h20M60 0v20M60 100v20'/%3E%3C/svg%3E");color:var(--onGreen)}
+.dawn .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:clamp(36px,5vw,64px)}
+.dawn h1{font-size:clamp(38px,5.2vw,66px);line-height:1.08;margin:0}
+.dawn .eyebrow{letter-spacing:0;text-transform:none;font-size:16px;color:var(--goldOnGreen);margin-bottom:16px}
+.dawn .urtag{font-family:"Gulzar","Noto Nastaliq Urdu",serif;font-size:clamp(21px,2.2vw,28px);line-height:2.1;margin:22px 0 0;text-align:left;color:var(--goldOnGreen)}
+.dawn .btns{margin-top:28px}
+.dawn .btn.solid{background:var(--goldOnGreen);border-color:var(--goldOnGreen);color:#17261f}
+.dawn .btn.line{color:var(--onGreen);border-color:rgba(244,241,230,.55)}
+.arch{display:block;width:100%;max-width:500px;margin:0 auto -14px}
+@media(max-width:760px){.dawn .wrap{grid-template-columns:minmax(0,1fr)}.dawn .arch{max-width:340px}}
+
+/* quieter sections */
+.ayah.big{background:none;border:0;padding:clamp(8px,2vw,24px) 0}
+.ayah.big p{font-size:clamp(26px,3.6vw,42px);line-height:1.35;color:var(--title)}
+.ayah{border-color:transparent}
+.grid{gap:clamp(20px,3vw,36px)}
+.card,.tcard{background:var(--soft);border-color:transparent}
+.soft .card,.trust .tcard{background:var(--bg)}
+.tcard{padding:26px}
+.card h3{color:var(--title)}
+.step{border-top:0;padding-top:0}
+.promise .ayah p[lang=ar]{font-family:"Amiri Quran",Amiri,serif;line-height:2.2}
+
+/* inner pages: calm, like a page of a book */
+.phead{background:var(--bg);color:var(--ink);padding-block:clamp(44px,7vw,84px) 0}
+.phead h1{color:var(--title)}
+.phead p{color:var(--muted);opacity:1}
+.phead .wrap:after{content:"";display:block;width:64px;margin-top:32px;border-top:1px solid var(--gold)}
+.phead .crumb a{color:var(--gold)}
+.phead .btn.main{color:#1b2a22}
+.phead .btn.ghost{color:var(--title);border-color:var(--line)}
+.phead.c .wrap:after,.ur .phead .wrap:after{margin-inline:auto}
+.phead .call{color:var(--gold)}
+.phead+.band{padding-top:clamp(32px,4vw,56px)}
+.prose{font-size:18px;line-height:1.75}
+.prose h2{font-size:clamp(28px,3.4vw,38px);color:var(--title)}
+.ur .phead h1{color:var(--title);font-size:clamp(32px,5vw,48px)}
+.ur .prose{max-width:680px;font-size:clamp(20px,2.1vw,22px);line-height:2.5}
+.ur .prose>p{margin-bottom:1.3em}
+.ur .prose>p:first-child{font-size:1.08em;color:var(--ink)}
+.ur .prose h2{background:none;padding-top:0;margin:2.4em 0 .7em;font-size:clamp(24px,3.2vw,30px)}
+.ur .ayah{border:0;box-shadow:none;border-radius:14px;margin:2.2em 0}
+.ur .ayah p{font-size:1em}
+.ur .ayah p[lang=ar]{font-size:clamp(26px,3.4vw,34px);line-height:2.3}
+.ur .prose hr{background-size:22px 22px}
+
+/* one-click language switch, in the header of every page that has both languages */
+.lang{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:86px;padding:0 18px;border-radius:6px;background:var(--green);color:#fff;text-decoration:none;font:600 15px/1 Inter,system-ui,sans-serif;order:3}
+.lang.ulang{font:400 18px/1.9 "Gulzar","Noto Nastaliq Urdu",serif}
+.lang:hover{filter:brightness(1.15)}
+.top nav[lang=ur] a{font-family:"Gulzar","Noto Nastaliq Urdu",serif;font-size:17px;line-height:2}
+@media(max-width:1120px){.brand{margin-inline-end:auto}.lang{order:0}.top nav{order:4}}
+@media(max-width:420px){.brand{font-size:22px}.lang{min-width:70px;padding:0 12px}.menub{padding:0 12px}.bar{gap:8px 10px}}
+.ur .dawn h1{font-size:clamp(32px,4vw,52px);line-height:1.9}
+.ur .dawn .eyebrow{font-size:19px}
+.ur .btn{font-family:inherit;font-weight:400;line-height:2}
+.ur h2{color:var(--title)}
+.ur .hero h2,.ur .promise h2{color:var(--onGreen)}
+.ur .hero .lede{line-height:2.3}
+.ur .ayah.big p{font-size:clamp(23px,2.8vw,32px);line-height:2.3}
+.ur .promise .ayah p{color:var(--onGreen)}
+.ur .promise .ayah p[lang=ar]{color:var(--goldOnGreen)}
+.ur .card p,.ur .tcard p,.ur .step p{font-size:18px;line-height:2.2}
+.ur .card .meta,.ur .card span{font-size:16px}
+.ur .tcard h3{font-family:inherit;font-weight:400;font-size:22px;margin-top:0}
+.ur .pills li{font-size:16px;line-height:2}
+
+.grid:has(>.card:nth-child(4):last-child){grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.phead .qbar select{border-color:var(--line);background:var(--soft);color:var(--ink);border-radius:6px}
+.phead .qnav button{border-color:var(--line);color:var(--title);border-radius:6px}
+.phead .qbar label{color:var(--ink)}
+.foot .ur{font-size:18px;line-height:2.1}
+.foot .ur h2{color:var(--goldOnGreen);font-size:22px}
+.foot .ur small{font-size:15px}
+.ur .path:before{left:auto;right:25px;border-left:0;border-right:3px dashed var(--line)}
+.ur .scard small{font-size:15px;letter-spacing:0}
+.ur .scard p{font-size:18px;line-height:2.1}
+.ur .dbody .dq li,.ur .dbody p{font-size:17px;line-height:2.1}
+.ur .res small{font-size:16px;line-height:2}
+.ur .res b,.ur .dbody h3{font-family:Inter,system-ui,sans-serif}
+.ur .prose ul{padding-left:0;padding-right:1.2em}
+.ur .prose ul li{padding-inline-start:0}
+.ur .prose ul li:before{content:none}
+.ur .shead .an,.ur .ay .ar,.ur .one .ar,.ur .bism{font-family:"Amiri Quran",Amiri,serif}
+.sitebox .slink.yt{margin-top:6px}
